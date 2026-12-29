@@ -1,11 +1,11 @@
 [package]
 name = "message"
-version = "0.2.0"
+version = "0.3.0"
 edition.workspace = true
 rust-version.workspace = true
 publish = false
 
-# The Message Nexus's contract, authored in Ethos and generated whole: the
+# The Message Nexus's contract, authored in Logos and generated whole: the
 # `signal` the Capsule and the Codex Harness Nexus import. It imports the
 # Loom's `ThreadName` and the Nexus's `Unobserved`.
 [features]

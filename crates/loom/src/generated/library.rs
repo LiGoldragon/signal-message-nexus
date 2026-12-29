@@ -65,37 +65,7 @@ pub struct ThreadName {
     pub aspect: Aspect,
 }
 #[rustfmt::skip]
-impl ::signal::Contracted for Domain {
-    const CONTRACT_DIGEST: ::signal::ContractDigest = ::signal::Handshake::composed(
-        ::signal::ContractDigest(3895081416193720297i64),
-        &[],
-    );
-}
-#[rustfmt::skip]
-impl ::signal::Contracted for Faculty {
-    const CONTRACT_DIGEST: ::signal::ContractDigest = ::signal::Handshake::composed(
-        ::signal::ContractDigest(-8398796077534031509i64),
-        &[],
-    );
-}
-#[rustfmt::skip]
-impl ::signal::Contracted for Aspect {
-    const CONTRACT_DIGEST: ::signal::ContractDigest = ::signal::Handshake::composed(
-        ::signal::ContractDigest(-4009567121993984464i64),
-        &[
-            <Faculty as ::signal::Contracted>::CONTRACT_DIGEST,
-            <Faculty as ::signal::Contracted>::CONTRACT_DIGEST,
-            <Faculty as ::signal::Contracted>::CONTRACT_DIGEST,
-        ],
-    );
-}
-#[rustfmt::skip]
-impl ::signal::Contracted for ThreadName {
-    const CONTRACT_DIGEST: ::signal::ContractDigest = ::signal::Handshake::composed(
-        ::signal::ContractDigest(-6460578032930649457i64),
-        &[
-            <Domain as ::signal::Contracted>::CONTRACT_DIGEST,
-            <Aspect as ::signal::Contracted>::CONTRACT_DIGEST,
-        ],
-    );
-}
+pub const DIGEST: ::signal::ContractDigest = ::signal::Handshake::composed(
+    ::signal::ContractDigest(2231263031878223173i64),
+    &[],
+);

@@ -12,8 +12,8 @@ rust-version = "1.89"
 # repository's git URL and these package names.
 message = { path = "crates/message" }
 loom = { path = "crates/loom" }
-datom-codec = { git = "https://github.com/LiGoldragon/datom-codec", rev = "f95dddeecaddf1a2ce9314e653c68862cc575e4d" }
-protos = { git = "https://github.com/LiGoldragon/protos", rev = "e1d7e966f5c2fbaa62c6fa543f1717f461eaa2a3" }
-# Signal 18.0.0 (S), Nexus 0.18.0 (N): the revisions every Nexus is repinned to.
-signal = { git = "https://github.com/LiGoldragon/signal", rev = "1ba7c856c48da8bea78868ddb0026eea5d091a16", default-features = false }
-nexus = { git = "https://github.com/LiGoldragon/nexus", rev = "b066d9d26f75058f3d38c198036e53c1d1d20a2b", default-features = false }
+datom-codec = { git = "https://github.com/LiGoldragon/datom-codec", rev = "af2c61709a13ed0d6b1b708ad7ac230918fb415b" }
+protos = { git = "https://github.com/LiGoldragon/protos", rev = "ad0264ba8929758e43fd0be1cf2d79a893326d4a" }
+# Signal 20.0.0 and Nexus 0.21.1.
+signal = { git = "https://github.com/LiGoldragon/signal", rev = "96e32521f36ea84992d21f12369a21605502f339", default-features = false }
+nexus = { git = "https://github.com/LiGoldragon/nexus", rev = "268ca5fff1772e24c367be65074f848d4f9c5206", default-features = false }

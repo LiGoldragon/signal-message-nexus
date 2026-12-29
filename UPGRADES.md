@@ -1,5 +1,38 @@
 # Upgrades
 
+## message 0.3.0 and loom 1.4.0 — the declarations move to Logos, on Signal 20 and Nexus 0.21
+
+The language Ethos is named Logos: each crate's `ethos/*.ethos` is now
+`logos/*.logos`, and the generated files are made and checked with Logos Zero
+55.0.0. No declaration changes, so no type, variant or archive layout of these
+two crates does.
+
+**Move all peers together; a peer on message 0.2.0 does not greet.** Logos Zero
+55 gives each namespace one `DIGEST`, where Ethos Zero 52.0.1 gave each type its
+own, so the digests move:
+
+| | before (message 0.2.0, loom 1.3.0) | after (message 0.3.0, loom 1.4.0) |
+|---|---|---|
+| `message::signal::Input`, its greeting | `1242835372505823096` | `8810815421417749577` (`message::signal::DIGEST`) |
+| `message::signal::Input`, its own digest | `-4819069445875530366` | `8810815421417749577`, the same `DIGEST` |
+| `message::signal::Output`, its own digest | `-6979333394201024320` | none: `Output` is covered by `DIGEST` |
+| `loom::ThreadName` | `-6458309753396848520` | none: `loom::DIGEST`, `-3130033789758300257`, covers it |
+
+- **Breaking, in Rust.** `message::signal::DIGEST` and `loom::DIGEST` are there
+  again; of all the types, `Input` alone bears `::signal::Contracted`. A
+  consumer that reads the `CONTRACT_DIGEST` of another type reads its
+  namespace's `DIGEST`. `Input` still bears `::signal::Greeting`.
+- **Breaking, from Nexus.** `Unobserved.Rejected` is `Unobserved.Rejection`
+  since Nexus 0.20.0.
+- **Breaking, in Datom.** Since Datom Codec 0.42.0 a string that can stand bare
+  is refused in guillemets.
+- **Pins.** Repin these together, or two Signals are in the graph: signal
+  20.0.0 (`96e3252`), nexus 0.21.1 (`268ca5f`), datom-codec 0.43.0 (`af2c617`),
+  protos 0.38.0 (`ad0264b`), and logos-zero 55.0.0 (`750804a`), the flake input.
+  A consumer that names Capsule Nexus 1.3.1 (`f779ba5`), Codex Harness Nexus
+  1.3.0 (`04885fe`) or Message Nexus 0.3.0 (`51be975`) stays on message 0.2.0
+  and loom 1.3.0 (`865d0e4`), as they do.
+
 ## message 0.2.0 and loom 1.3.0 — the repository starts, on Signal 18, Ethos Zero 52 and Nexus 0.18
 
 **Where it came from.** The two crates are moved out of `message-nexus`

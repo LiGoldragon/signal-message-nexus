@@ -4,8 +4,8 @@
   inputs = {
     base.url = "github:LiGoldragon/build-base";
     # The generator that regenerates each committed contract for its check.
-    ethos-zero = {
-      url = "github:LiGoldragon/ethos-zero/ffd49c26c51d53ac1fd7d0cab50c383ac4ac3405";
+    logos-zero = {
+      url = "github:LiGoldragon/logos-zero/750804a0b434367d558c5fd5ab0a198effc6ccd2";
       inputs.base.follows = "base";
     };
   };
@@ -16,7 +16,7 @@
   # Cargo.toml or Cargo.lock:
   #   nix run github:LiGoldragon/build-base#crate2nix -- generate
   outputs =
-    { self, base, ethos-zero }:
+    { self, base, logos-zero }:
     let
       lib = base.inputs.nixpkgs.lib;
       cargoNix = ./Cargo.nix;
@@ -38,15 +38,15 @@
                 { name = "doc-${member}"; value = doc member (lib.attrNames (workspace.internal.crates.${workspace.workspaceMembers.${member}.packageId}.features or { })) [ "-D" "warnings" ]; }
               ]) (lib.attrNames workspace.workspaceMembers)
             );
-            generator = ethos-zero.packages.${pkgs.stdenv.hostPlatform.system}.default;
+            generator = logos-zero.packages.${pkgs.stdenv.hostPlatform.system}.default;
             # Local imports are resolved across the declarations of one crate.
-            # Keep each filename: Ethos maps its stem to its Rust namespace.
+            # Keep each filename: Logos maps its stem to its Rust namespace.
             contractGroups = {
               message = [
-                { declaration = ./crates/message/ethos/signal.ethos; committed = ./crates/message/src/generated/signal.rs; }
+                { declaration = ./crates/message/logos/signal.logos; committed = ./crates/message/src/generated/signal.rs; }
               ];
               loom = [
-                { declaration = ./crates/loom/ethos/library.ethos; committed = ./crates/loom/src/generated/library.rs; }
+                { declaration = ./crates/loom/logos/library.logos; committed = ./crates/loom/src/generated/library.rs; }
               ];
             };
             checkGroup = crate: declarations:
@@ -61,7 +61,7 @@
                   configuration = ./checks/configuration;
                 } (builtins.readFile ./checks/generated-contract.sh);
                 comparison = c:
-                  let name = lib.removeSuffix ".ethos" (fileName c);
+                  let name = lib.removeSuffix ".logos" (fileName c);
                   in lib.nameValuePair "${crate}-${name}-generated" (pkgs.runCommand "${crate}-${name}-generated" { } ''
                     cmp ${generated}/${name}.rs ${c.committed}
                     touch "$out"
